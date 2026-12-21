@@ -1,0 +1,9 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer><span>© {year} {profile.fullName}</span><span>{profile.location}</span></footer>
+
+<style>
+  footer{padding:24px max(20px,5vw);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08)}
+</style>

@@ -1,0 +1,32 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang).contact;
+---
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <h2>{t.title}</h2>
+      <p>{t.lead}</p>
+    </div>
+    <div class="group">
+      <a href={profile.phoneHref}><span>{t.phone}</span><span>{profile.phone}</span></a>
+      <a href={`mailto:${profile.email}`}><span>Email</span><span>{profile.email}</span></a>
+      <a href={profile.linkedin.url}><span>LinkedIn</span><span>{profile.linkedin.handle} ›</span></a>
+      <a href={profile.github.url}><span>GitHub</span><span>{profile.github.handle} ›</span></a>
+      <div><span>{t.location}</span><span>{profile.location} · {profile.timezone}</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact{background:var(--grad-horizonte)}
+  .group{border-radius:var(--radio-l);overflow:hidden;background:var(--superficie);box-shadow:var(--filo);max-width:640px;margin:0 auto}
+  .group > a,.group > div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 20px;border-bottom:1px solid var(--line);color:var(--fg)}
+  .group > :last-child{border-bottom:0}
+  span:first-child{color:var(--muted)}
+  span:last-child{font-weight:500;text-align:right;overflow-wrap:anywhere}
+  a span:last-child{color:var(--cielo)}
+  a:hover{text-decoration:none;background:rgba(255,255,255,.04)}
+</style>

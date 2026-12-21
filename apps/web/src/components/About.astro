@@ -1,0 +1,19 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang).about;
+---
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>{t.title}</h2>
+    {t.paragraphs.map((p) => <p>{p}</p>)}
+  </div>
+</section>
+
+<style>
+  .about{padding-bottom:0}
+  .wrap{max-width:760px}
+  h2{margin-bottom:28px}
+  p{font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:var(--muted);margin-bottom:1.1em;max-width:none}
+  p:first-of-type{color:var(--fg)}
+</style>
