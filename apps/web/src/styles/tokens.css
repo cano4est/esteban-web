@@ -1,0 +1,33 @@
+/* Sistema de diseño "Noche costera" (v3, estilo Apple). */
+:root {
+  color-scheme: dark;
+  --noche: #0B0F1A;
+  --superficie: #141B2D;
+  --superficie-alta: #1E2740;
+  --line: #33405F;
+  --borde-control: #6E7C9E;
+  --fg: #F4F1EA;
+  --muted: #A3ADC6;
+  --mango: #FFB020;
+  --sobre-mango: #1A1204;
+  --turquesa: #2DD4BF;
+  --coral: #FF6B57;
+  --cielo: #7AB8FF;
+  --foco: #FFD27A;
+
+  --grad-amanecer: linear-gradient(135deg, #FFB020, #FF6B57);
+  --grad-marea: linear-gradient(135deg, #7AB8FF, #2DD4BF);
+  --grad-plata: linear-gradient(180deg, #F4F1EA 30%, #A3ADC6);
+  --grad-horizonte: radial-gradient(70% 100% at 50% 0%, #1E2740, #0B0F1A 80%);
+
+  --material: rgba(11, 15, 26, .72);
+  --filo: inset 0 0 0 1px rgba(255, 255, 255, .08);
+
+  --font-display: "Inter Tight", "Inter", -apple-system, system-ui, sans-serif;
+  --font-texto: "Inter", -apple-system, system-ui, "Segoe UI", sans-serif;
+
+  --radio-s: 8px;
+  --radio-m: 14px;
+  --radio-l: 22px;
+  --radio-capsula: 980px;
+}

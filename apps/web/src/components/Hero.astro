@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import GitHubIcon from './GitHubIcon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang).hero;
+---
+<section class="band hero">
+  <div class="wrap">
+    <div class="ring">
+      <Image src={avatar} alt={t.portraitAlt} width={312} height={312} widths={[156, 312]} sizes="156px" format="webp" loading="eager" fetchpriority="high" />
+    </div>
+    <span class="who">{t.role}</span>
+    <h1>{t.title}</h1>
+    <p class="intro">{t.intro}</p>
+    <div class="ctas">
+      <a class="btn" href="#contact">{t.contact}</a>
+      <a class="btn sec" href={profile.github.url}><GitHubIcon size={18} />GitHub</a>
+      <a class="lnk" href={profile.linkedin.url}>LinkedIn ›</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero{background:var(--grad-horizonte);text-align:center}
+  .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+  .ring{width:clamp(120px,14vw,156px);aspect-ratio:1;border-radius:50%;padding:4px;background:var(--grad-amanecer)}
+  .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--noche)}
+  .who{font-size:17px;font-weight:600;color:var(--muted)}
+  h1{font-weight:700;font-size:clamp(46px,8.4vw,104px);line-height:1;letter-spacing:-.045em;background-image:var(--grad-plata);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em;max-width:12ch}
+  .intro{font-size:clamp(18px,1.9vw,23px);line-height:1.38;color:var(--muted);max-width:40ch}
+  .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center;margin-top:6px}
+</style>

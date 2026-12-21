@@ -1,0 +1,47 @@
+---
+import GitHubIcon from './GitHubIcon.astro';
+import { homePath, useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = homePath(lang);
+const links = [
+  ['about', t.nav.about],
+  ['achievements', t.nav.achievements],
+  ['process', t.nav.process],
+  ['experience', t.nav.experience],
+  ['contact', t.nav.contact],
+] as const;
+---
+<header>
+  <div class="in">
+    <a class="logo" href={home}>{profile.name}</a>
+    <nav aria-label="Main">
+      {links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}
+    </nav>
+    <a class="gh" href={profile.github.url} aria-label="GitHub"><GitHubIcon /></a>
+    <div class="lang" role="group" aria-label={t.langSwitch.label}>
+      <a href={homePath('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      <a href={homePath('es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  header{position:sticky;top:0;z-index:5;background:var(--material);backdrop-filter:saturate(1.4) blur(20px);-webkit-backdrop-filter:saturate(1.4) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .in{display:flex;align-items:center;gap:6px;min-height:56px;padding-inline:max(20px,5vw)}
+  .logo{font:600 16px var(--font-display);color:var(--fg);letter-spacing:-.01em;margin-inline-end:auto}
+  .logo:hover{text-decoration:none}
+  nav{display:flex;gap:2px}
+  nav a{color:var(--muted);font-size:14px;padding:10px}
+  nav a:hover{color:var(--fg);text-decoration:none}
+  .gh{display:inline-grid;place-items:center;width:44px;height:44px;color:var(--fg);border-radius:50%}
+  .gh:hover{background:rgba(255,255,255,.08)}
+  .lang{display:flex;padding:3px;border-radius:var(--radio-capsula);background:rgba(255,255,255,.08);flex:none}
+  .lang a{display:grid;place-items:center;color:var(--muted);font:600 13px var(--font-texto);min-width:42px;min-height:36px;border-radius:var(--radio-capsula)}
+  .lang a:hover{text-decoration:none;color:var(--fg)}
+  .lang a[aria-current=page]{background:rgba(255,255,255,.14);color:var(--fg)}
+  @media (max-width:760px){nav{display:none}}
+</style>

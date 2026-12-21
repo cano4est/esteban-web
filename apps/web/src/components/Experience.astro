@@ -1,0 +1,32 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang).experience;
+const right = [...t.education, t.languages];
+---
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="head"><h2>{t.title}</h2></div>
+    <div class="xp">
+      <div class="card list">
+        {t.jobs.map((r) => <div class="row"><b>{r.title}</b><span class="d">{r.date}</span><p>{r.detail}</p></div>)}
+      </div>
+      <div class="card list">
+        {right.map((r) => <div class="row"><b>{r.title}</b><span class="d">{r.date}</span><p>{r.detail}</p></div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #experience{padding-top:0}
+  .xp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+  @media (max-width:900px){.xp{grid-template-columns:minmax(0,1fr)}}
+  .list{padding:8px clamp(22px,2.6vw,36px)}
+  .row{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+  .row:last-child{border-bottom:0}
+  b{font-weight:600}
+  .d{color:var(--muted);font-size:15px;white-space:nowrap}
+  .row p{grid-column:1/-1;color:var(--muted);font-size:15.5px}
+  @media (max-width:520px){.row{grid-template-columns:minmax(0,1fr)}.d{white-space:normal}}
+</style>

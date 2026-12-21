@@ -1,0 +1,16 @@
+{
+  "name": "esteban-web",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "preview": "npm run preview -w apps/web",
+    "check": "npm run check -w apps/web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
